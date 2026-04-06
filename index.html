@@ -336,24 +336,24 @@ tr:hover td{background:var(--bg3)}
     <div class="login-card">
       <div style="font-size:12px;color:var(--text2);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.8px" id="lbl-who">¿Quién eres?</div>
       <div class="member-grid">
-        <div class="member-btn" onclick="selectMember('Carlos','👨‍💼','#6c63ff',this)">
+        <div class="member-btn" onclick="selectMember('Usuario 1','👨‍💼','#6c63ff',this,'1111')">
           <div class="member-avatar" style="background:rgba(108,99,255,0.15);color:#6c63ff">C</div>
-          <div class="member-name">Carlos</div>
+          <div class="member-name">Usuario 1</div>
           <div class="member-role" id="role-0">Padre</div>
         </div>
-        <div class="member-btn" onclick="selectMember('María','👩‍💼','#ff6b9d',this)">
+        <div class="member-btn" onclick="selectMember('Usuario 2','👩‍💼','#ff6b9d',this,'2222')">
           <div class="member-avatar" style="background:rgba(255,107,157,0.15);color:#ff6b9d">M</div>
-          <div class="member-name">María</div>
+          <div class="member-name">Usuario 2</div>
           <div class="member-role" id="role-1">Madre</div>
         </div>
-        <div class="member-btn" onclick="selectMember('Lucas','🧑','#00d084',this)">
+        <div class="member-btn" onclick="selectMember('Usuario 3','🧑','#00d084',this,'3333')">
           <div class="member-avatar" style="background:rgba(0,208,132,0.15);color:#00d084">L</div>
-          <div class="member-name">Lucas</div>
+          <div class="member-name">Usuario 3</div>
           <div class="member-role" id="role-2">Hijo</div>
         </div>
-        <div class="member-btn" onclick="selectMember('Sofía','👧','#ffaa00',this)">
+        <div class="member-btn" onclick="selectMember('Usuario 4','👧','#ffaa00',this,'4444')">
           <div class="member-avatar" style="background:rgba(255,170,0,0.15);color:#ffaa00">S</div>
-          <div class="member-name">Sofía</div>
+          <div class="member-name">Usuario 4</div>
           <div class="member-role" id="role-3">Hija</div>
         </div>
       </div>
@@ -408,7 +408,7 @@ tr:hover td{background:var(--bg3)}
       <!-- DASHBOARD -->
       <div class="panel active" id="panel-dashboard">
         <div class="page-header">
-          <div class="page-title" id="dash-greeting">Buen día, Carlos</div>
+          <div class="page-title" id="dash-greeting">Buen día, Usuario 1</div>
           <div class="page-sub" id="dash-sub">Resumen familiar · Abril 2026</div>
         </div>
         <div class="grid-4">
@@ -569,7 +569,7 @@ tr:hover td{background:var(--bg3)}
             <div style="flex:1"><div class="chat-ai-name">FamilyIA Assistant</div><div class="chat-ai-status" id="aiStatus">En línea</div></div>
           </div>
           <div class="chat-msgs" id="chatMsgs">
-            <div class="msg msg-ai" id="welcomeMsg">Hola Carlos. Tenés 2 alertas urgentes: la factura de Endesa vence mañana (87,40€) y la comunidad el jueves (125€). ¿Querés que te recuerde algo más?</div>
+            <div class="msg msg-ai" id="welcomeMsg">Hola Usuario 1. Tenés 2 alertas urgentes: la factura de Endesa vence mañana (87,40€) y la comunidad el jueves (125€). ¿Querés que te recuerde algo más?</div>
           </div>
           <div class="chat-typing" id="chatTyping" style="display:none">Escribiendo...</div>
           <div class="quick-btns">
@@ -630,15 +630,16 @@ function setLang(l, btn){
   });
 }
 
-function selectMember(name, emoji, color, btn){
+function selectMember(name, emoji, color, btn, pin){
   document.querySelectorAll('.member-btn').forEach(b=>b.classList.remove('selected'));
   btn.classList.add('selected');
   currentMember={name,emoji,color};
   currentColor=color;
+  if(pin) document.getElementById('lbl-hint').textContent='PIN: '+pin;
 }
 
 function doLogin(){
-  if(!currentMember){selectMember('Carlos','👨‍💼','#6c63ff',document.querySelector('.member-btn'));return}
+  if(!currentMember){selectMember('Usuario 1','👨‍💼','#6c63ff',document.querySelector('.member-btn'),'1111');return}
   const pin=document.getElementById('pinIn').value;
   if(!pin){document.getElementById('pinIn').focus();return}
   const t=LANGS[lang];
